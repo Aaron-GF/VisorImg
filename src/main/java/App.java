@@ -9,7 +9,7 @@ public class App extends JFrame {
 
     public App() {
         windowSetup();
-        startComponents();
+        initComponents();
         setupEvents();
     }
 
@@ -20,12 +20,23 @@ public class App extends JFrame {
         setLayout(new BorderLayout());
     }
 
-    private void startComponents() {
+    private void initComponents() {
+        JPanel mainContainer = new JPanel();
+        mainContainer.setLayout(new BoxLayout(mainContainer, BoxLayout.Y_AXIS));
+
         labelImg = new JLabel("Selecciona una imagen", SwingConstants.CENTER);
         loadBtn = new JButton("Cargar imagen");
 
-        add(labelImg, BorderLayout.CENTER);
-        add(loadBtn, BorderLayout.SOUTH);
+        labelImg.setAlignmentX(Component.CENTER_ALIGNMENT);
+        loadBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        mainContainer.add(Box.createVerticalGlue());
+        mainContainer.add(labelImg);
+        mainContainer.add(Box.createRigidArea(new Dimension(0, 20)));
+        mainContainer.add(loadBtn);
+        mainContainer.add(Box.createVerticalGlue());
+
+        add(mainContainer, BorderLayout.CENTER);
     }
 
     private void setupEvents() {
@@ -46,7 +57,7 @@ public class App extends JFrame {
     private void updateImage(String path) {
         ImageIcon originalIcon = new ImageIcon(path);
         Image img = originalIcon.getImage();
-        Image scaledImg = img.getScaledInstance(800, 600, Image.SCALE_SMOOTH);
+        Image scaledImg = img.getScaledInstance(labelImg.getWidth(), -1, Image.SCALE_SMOOTH);
 
         labelImg.setIcon(new ImageIcon(scaledImg));
         labelImg.setText("");
